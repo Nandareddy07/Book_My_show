@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: bookmyshow-availability-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt && playwright install --with-deps chromium
+    startCommand: python monitor.py
+    disk:
+      name: monitor-state
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DATABASE_PATH
+        value: /opt/render/project/src/data/state.sqlite3
+      - key: CHECK_INTERVAL_SECONDS
+        value: "30"
